@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c1sn3hkq1rqej" path="res://entities/MC/main character script/Mc.cs" id="1_62flk"]
 [ext_resource type="PackedScene" uid="uid://d06h4in1c3kdf" path="res://Ui Elements/Pause Menu/pausable.tscn" id="1_iu675"]
+[ext_resource type="Script" uid="uid://27o8rrcmacs2" path="res://Ui Elements/Camera/Camera.cs" id="2_a4rrv"]
+[ext_resource type="Script" uid="uid://dtkrstd7h4byb" path="res://entities/weapons/WeaponHolder/WeaponHolder.cs" id="4_gbktb"]
+[ext_resource type="Script" uid="uid://c524uek5wlee5" path="res://entities/weapons/RangeIndicator/RangeIndicator.cs" id="5_gbktb"]
+[ext_resource type="Resource" uid="uid://rnuo40mjmods" path="res://entities/weapons/Daggers/Dagger.tres" id="5_vsrwe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0isx"]
 size = Vector2(55, 62)
@@ -11,6 +15,7 @@ motion_mode = 1
 script = ExtResource("1_62flk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=500553527]
+script = ExtResource("2_a4rrv")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1487737649]
 position = Vector2(-100, 56)
@@ -22,3 +27,11 @@ position = Vector2(2, -6)
 shape = SubResource("RectangleShape2D_m0isx")
 
 [node name="Pausable" parent="." unique_id=73835871 instance=ExtResource("1_iu675")]
+
+[node name="WeaponHolder" type="Node2D" parent="." unique_id=910142052]
+script = ExtResource("4_gbktb")
+CurrentWeapon = ExtResource("5_vsrwe")
+AimWithMouse = true
+
+[node name="RangeIndicator" type="Node2D" parent="WeaponHolder" unique_id=468863111]
+script = ExtResource("5_gbktb")

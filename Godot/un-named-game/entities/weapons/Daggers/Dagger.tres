@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://rnuo40mjmods"]
+
+[ext_resource type="Script" uid="uid://dbyo05lqj4hp1" path="res://entities/weapons/data/AttackData.cs" id="1_jpo11"]
+[ext_resource type="Script" uid="uid://j8hjsc6odnp0" path="res://entities/weapons/data/WeaponData.cs" id="1_nkvto"]
+[ext_resource type="Script" uid="uid://dy0t4py6qsng8" path="res://entities/weapons/behaviors/MeleeBehavior.cs" id="2_6oinq"]
+
+[sub_resource type="Resource" id="Resource_unoq1"]
+script = ExtResource("2_6oinq")
+
+[sub_resource type="Resource" id="Resource_0bf64"]
+script = ExtResource("1_jpo11")
+metadata/_custom_type_script = "uid://dbyo05lqj4hp1"
+
+[sub_resource type="Resource" id="Resource_848oy"]
+script = ExtResource("1_jpo11")
+metadata/_custom_type_script = "uid://dbyo05lqj4hp1"
+
+[resource]
+script = ExtResource("1_nkvto")
+Combos = Dictionary[String, ExtResource("1_jpo11")]({
+"L": SubResource("Resource_0bf64"),
+"h": SubResource("Resource_848oy")
+})
