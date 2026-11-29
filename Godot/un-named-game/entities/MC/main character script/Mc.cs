@@ -25,12 +25,11 @@ public partial class Mc : CharacterBody2D
     [Export] public float BlinkCooldown = 1f;
     [Export] public bool BlinkStopsAtObstacles = true;
 
-    private WeaponHolder _weapons;
     private float _blinkCooldownLeft;
-    private Vector2 _moveVelocity;
+    private Vector2 _facingDirection = Vector2.Right;
 
-    public Vector2 FacingDirection { get; private set; } = Vector2.Right;
-    public bool CanBlink => _blinkCooldownLeft <= 0f && (_weapons == null || _weapons.CanBlinkNow);
+    public bool CanBlink => _blinkCooldownLeft <= 0f;
+    public Vector2 FacingDirection => _facingDirection;
 
     // Lifecycle
     public override void _EnterTree()
@@ -46,9 +45,7 @@ public partial class Mc : CharacterBody2D
 
     public override void _Ready()
     {
-        GD.PrintErr("[MC] fut");
         AddToGroup(PlayerGroup);
-        _weapons = GetNodeOrNull<WeaponHolder>("WeaponHolder");
     }
 
     public override void _PhysicsProcess(double delta)
@@ -57,41 +54,37 @@ public partial class Mc : CharacterBody2D
 
         // Input
         Vector2 inputDirection = Input.GetVector(MoveLeft, MoveRight, MoveUp, MoveDown);
-        bool attacking = _weapons != null && _weapons.IsAttacking;
-        if (inputDirection != Vector2.Zero && !attacking)
-            FacingDirection = inputDirection.Normalized();
+        if (inputDirection != Vector2.Zero)
+            _facingDirection = inputDirection.Normalized();
 
         // Blink
         if (_blinkCooldownLeft > 0f)
             _blinkCooldownLeft -= dt;
 
         if (CanBlink && Input.IsActionJustPressed(BlinkInput))
-            Blink(inputDirection);
+            Blink();
 
         // Movement
-        float speedMultiplier = _weapons?.MoveSpeedMultiplier ?? 1f;
-        Vector2 targetVelocity = inputDirection * MaxSpeed * speedMultiplier;
+        Vector2 targetVelocity = inputDirection * MaxSpeed;
         float maxChange = (inputDirection != Vector2.Zero ? Acceleration : Friction) * dt;
-        _moveVelocity = _moveVelocity.MoveToward(targetVelocity, maxChange);
+        Velocity = Velocity.MoveToward(targetVelocity, maxChange);
 
-        Vector2 lunge = _weapons?.LungeVelocity ?? Vector2.Zero;
-        Velocity = _moveVelocity + lunge;
         MoveAndSlide();
     }
 
     // Blink
-    private void Blink(Vector2 inputDirection)
+    private void Blink()
     {
-        Vector2 direction = inputDirection != Vector2.Zero ? inputDirection.Normalized() : FacingDirection;
-        FacingDirection = direction;
-        Vector2 offset = direction * BlinkDistance;
+        Vector2 offset = _facingDirection * BlinkDistance;
 
         if (BlinkStopsAtObstacles)
-            MoveAndCollide(offset);
-        else
-            GlobalPosition += offset;
+        {
+            KinematicCollision2D hit = MoveAndCollide(offset, testOnly: true);
+            if (hit != null)
+                offset = hit.GetTravel();
+        }
 
+        GlobalPosition += offset;
         _blinkCooldownLeft = BlinkCooldown;
-        _weapons?.OnBlink();
     }
 }

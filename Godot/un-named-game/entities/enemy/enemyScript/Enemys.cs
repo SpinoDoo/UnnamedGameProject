@@ -16,6 +16,7 @@ public partial class Enemys : CharacterBody2D
     [Export] public float AttackRange = 125f;
     [Export] public float AttackCooldown = 1.2f;
     [Export] public int Damage = 1;
+    
 
     private int _hp;
     private bool _isDead;
