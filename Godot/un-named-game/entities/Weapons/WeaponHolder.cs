@@ -26,10 +26,11 @@ public partial class WeaponHolder : Node2D
     [ExportGroup("Combo")]
     [Export] public int MaxCombo = 3;
     [Export] public float ComboWindow = 0.6f;
-    [Export] public float ComboLightAttackTime = 0.25f;
-    [Export] public float ComboHeavyAttackTime = 0.25f;
+    [Export] public float CombolIGHTAttackTime = 0.25f;
+    [Export] public float ComboHeavyAttackTime = 0.4f;
 
-    private int _comboStep;
+
+    private string _comboStep = "";
     private float _comboTimer;
 
     // A rajzoláshoz
@@ -42,9 +43,14 @@ public partial class WeaponHolder : Node2D
     {
         float dt = (float)delta;
 
+        if (_comboTimer > 0)
+        {
+            _comboTimer -= dt;
+            if (_comboTimer <= 0)
+                ResetCombo();
+        }
 
-
-        if(!CanAttack) _cooldownTimer -= dt;
+        if (!CanAttack) _cooldownTimer -= dt;
 
         if (_showTimer > 0)
         {
@@ -64,46 +70,37 @@ public partial class WeaponHolder : Node2D
 
     }
 
+    //LIGHT ATTACK
     private void LightAttack()
     {
-        _comboStep++;
-        if (_comboStep > MaxCombo)
-        {
-            ResetCombo();
-            _cooldownTimer = LightCooldown; 
-        }
-        else
-        {
-            _cooldownTimer = ComboLightAttackTime;
-            _comboTimer = ComboWindow;
-        }
-
-
-
+        _comboStep+= "L";
         // 1. ütés: 1 sebzés, 2. ütés: 2, 3. ütés: 3
-        int damage = LightDamage + (_comboStep - 1);
+        int damage = LightDamage + (_comboStep.Length - 1);
         Hit(damage, LightRange);
 
         // minél későbbi a kombóban, annál pirosabb
-        byte gb = (byte)(255 - _comboStep * 60);
+        byte gb = (byte)(255 - _comboStep.Length * 60);
         Show(LightRange, Color.Color8(255, gb, gb));
+        EndOfAttack(CombolIGHTAttackTime, LightCooldown);
     }
 
+    //HEAVY ATTACK
     private void HeavyAttack()
     {
-        int damage = HeavyDamage;
-        if (_comboStep >= 2)
-            damage += 2;       // két könnyű után erősebb (LLH)
+        _comboStep += "H";
+        int damage =HeavyDamage + (_comboStep.Length - 1);
+
+        if (_comboStep == "LLH")
+            damage += 2;
 
         Hit(damage, HeavyRange);
         Show(HeavyRange, new Color(1, 0.3f, 0.2f));
 
-        _cooldownTimer = HeavyCooldown;
-        ResetCombo();
+        EndOfAttack(ComboHeavyAttackTime, HeavyCooldown);
     }
 
 
-
+    //ENEMY DAMAGEING
     private void Hit(int damage, float range)
     {
 
@@ -131,7 +128,7 @@ public partial class WeaponHolder : Node2D
         }
     }
 
-
+    //DRAWING datas
     private void Show(float range, Color color)
     {
         _showRange = range;
@@ -140,7 +137,7 @@ public partial class WeaponHolder : Node2D
         QueueRedraw();
     }
 
-    
+    //DRAWING THE HITBOX
     public override void _Draw()
     {
         if (_showTimer <= 0)
@@ -150,10 +147,24 @@ public partial class WeaponHolder : Node2D
         DrawArc(Vector2.Zero, _showRange, angle - Mathf.Pi / 2, angle + Mathf.Pi / 2, 24, _showColor, 3f);
         DrawLine(Vector2.Zero, _showDirection * _showRange, _showColor, 2f);
     }
-
+    //RESETING THE COMBO
     private void ResetCombo()
     {
-        _comboStep = 0;
+        _comboStep = "";
         _comboTimer = 0;
+    }
+    //COMBO SYSTEM
+    private void EndOfAttack(float comboWait, float endWait)
+    {
+        if(_comboStep.Length >= MaxCombo)
+        {
+            _cooldownTimer = endWait;
+            ResetCombo();
+        }
+        else
+        {
+            _comboTimer = ComboWindow;
+            _cooldownTimer = comboWait;
+        }
     }
 }
