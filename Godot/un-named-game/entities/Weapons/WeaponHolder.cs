@@ -59,13 +59,12 @@ public partial class WeaponHolder : Node2D
         }
 
         // A kombózáró második fele
-        if (_pendingWeapon != null)
+        if (_pendingTimer > 0)
         {
             _pendingTimer -= dt;
             if (_pendingTimer <= 0)
             {
                 PlayEnding(_pendingWeapon, _pendingInput, _pendingDirection, _pendingEmphasized);
-                _pendingWeapon = null;
             }
         }
 
@@ -77,13 +76,13 @@ public partial class WeaponHolder : Node2D
         }
 
         // Input
-        if (!CanAttack)
-            return;
-
-        if (Input.IsActionJustPressed(LightInput))
-            OnInput('L');
-        else if (Input.IsActionJustPressed(HeavyInput))
-            OnInput('H');
+        if (CanAttack) 
+        {
+            if (Input.IsActionJustPressed(LightInput))
+                OnInput('L');
+            else if (Input.IsActionJustPressed(HeavyInput))
+                OnInput('H');
+        }
     }
 
     private void OnInput(char input)
@@ -95,14 +94,18 @@ public partial class WeaponHolder : Node2D
             // 1. ütés: az 1. slot fegyvere
             _comboStep += input;
             UseNormal(First, input, direction);
-            StartComboWait(input);
+            _cooldownTimer = input == 'L' ? LightStepTime : HeavyStepTime;
+            _comboTimer = ComboWindow;
+            //StartComboWait(input);
         }
         else if (_comboStep.Length == 1)
         {
             // 2. ütés: a 2. slot fegyvere
             _comboStep += input;
             UseNormal(Second, input, direction);
-            StartComboWait(input);
+            _cooldownTimer = input == 'L' ? LightStepTime : HeavyStepTime;
+            _comboTimer = ComboWindow;
+            //StartComboWait(input);
         }
         else
         {
@@ -121,11 +124,11 @@ public partial class WeaponHolder : Node2D
             weapon.Heavy(this, direction);
     }
 
-    private void StartComboWait(char input)
-    {
-        _cooldownTimer = input == 'L' ? LightStepTime : HeavyStepTime;
-        _comboTimer = ComboWindow;
-    }
+    //private void StartComboWait(char input)
+    //{
+    //    _cooldownTimer = input == 'L' ? LightStepTime : HeavyStepTime;
+    //    _comboTimer = ComboWindow;
+    //}
 
     private void ComboEnding(Vector2 direction)
     {
