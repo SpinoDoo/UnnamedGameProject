@@ -238,11 +238,11 @@ public partial class WeaponHolder : Node2D
         ShowCircle(range, new Color(0.6f, 0.4f, 1f));
     }
 
-    public void Lunge(Vector2 direction, float speed)
-    {
-        CharacterBody2D player = GetParent<CharacterBody2D>();
-        player.Velocity = direction * speed;
-    }
+    //public void Lunge(Vector2 direction, float speed)
+    //{
+    //    CharacterBody2D player = GetParent<CharacterBody2D>();
+    //    player.Velocity = direction * speed;
+    //}
 
     // Rajzolás
 
