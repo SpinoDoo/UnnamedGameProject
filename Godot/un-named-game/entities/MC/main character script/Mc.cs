@@ -65,9 +65,19 @@ public partial class Mc : CharacterBody2D
             Blink();
 
         // Movement
-        Vector2 targetVelocity = inputDirection * MaxSpeed;
-        float maxChange = (inputDirection != Vector2.Zero ? Acceleration : Friction) * dt;
-        Velocity = Velocity.MoveToward(targetVelocity, maxChange);
+        bool busy = WeaponHolder.Instance != null && WeaponHolder.Instance.IsBusy;
+
+        if (!busy)
+        {
+            Vector2 targetVelocity = inputDirection * MaxSpeed;
+            float maxChange = (inputDirection != Vector2.Zero ? Acceleration : Friction) * dt;
+            Velocity = Velocity.MoveToward(targetVelocity, maxChange);
+        }
+        else
+        {
+            // Ütés közben csak fékez, a Lunge sebessége így fogy el
+            Velocity = Velocity.MoveToward(Vector2.Zero, Friction * dt);
+        }
 
         MoveAndSlide();
     }
