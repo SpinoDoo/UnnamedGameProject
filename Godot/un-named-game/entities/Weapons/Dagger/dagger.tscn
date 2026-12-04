@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dj4gfvcovx73p"]
+
+[ext_resource type="Script" uid="uid://biexlv06nch1i" path="res://entities/Weapons/Dagger/Dagger.cs" id="1_dl501"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(22, 56.5)
+
+[node name="Dagger" type="Node2D" unique_id=1004024718]
+script = ExtResource("1_dl501")
+
+[node name="Light" type="Area2D" parent="." unique_id=193596806]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Light" unique_id=1440022787]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Heavy" type="Area2D" parent="." unique_id=1159264293]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heavy" unique_id=121717825]
+position = Vector2(26, -20.75)
+shape = SubResource("RectangleShape2D_13qdw")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ca287rj2lqiyr"]
+
+[ext_resource type="Script" uid="uid://drqhu10fy6ha3" path="res://entities/Weapons/ClockOnChain/ClockOnChain.cs" id="1_04d1k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dl501"]
+size = Vector2(20, 52)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
+radius = 32.24903
+
+[node name="ClockOnChain" type="Node2D" unique_id=103992653]
+script = ExtResource("1_04d1k")
+
+[node name="LightFirst" type="Area2D" parent="." unique_id=1554024940]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightFirst" unique_id=1569195556]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_dl501")
+
+[node name="LightSecond" type="Area2D" parent="." unique_id=276665096]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LightSecond" unique_id=349555278]
+position = Vector2(0, -43)
+shape = SubResource("CircleShape2D_xrivr")
+
+[node name="Heavy" type="Area2D" parent="." unique_id=1683940121]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Heavy" unique_id=755018849]
+position = Vector2(65, -23)
+shape = SubResource("CircleShape2D_13qdw")
