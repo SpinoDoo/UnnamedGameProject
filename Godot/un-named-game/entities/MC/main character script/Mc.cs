@@ -10,7 +10,7 @@ public partial class Mc : CharacterBody2D
     private static readonly StringName BlinkInput = "rolling";
 
     public static readonly StringName PlayerGroup = "player";
-
+    
     public static Mc Instance { get; private set; }
 
     // Movement

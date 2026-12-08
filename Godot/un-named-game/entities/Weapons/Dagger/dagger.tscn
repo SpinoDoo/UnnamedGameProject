@@ -5,8 +5,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(20, 38)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(22, 56.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(21, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_njqwk"]
+size = Vector2(10, 15.5)
 
 [node name="Dagger" type="Node2D" unique_id=1004024718]
 script = ExtResource("1_dl501")
@@ -19,6 +22,15 @@ shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Heavy" type="Area2D" parent="." unique_id=1159264293]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Heavy" unique_id=121717825]
-position = Vector2(26, -20.75)
-shape = SubResource("RectangleShape2D_13qdw")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Heavy" unique_id=1855100905]
+
+[node name="EndingLight" type="Area2D" parent="." unique_id=875705628]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndingLight" unique_id=2017972933]
+position = Vector2(-0.5, -35)
+shape = SubResource("RectangleShape2D_b1lj4")
+
+[node name="EndingHeavy" type="Area2D" parent="." unique_id=1628174452]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndingHeavy" unique_id=187079028]
+shape = SubResource("RectangleShape2D_njqwk")

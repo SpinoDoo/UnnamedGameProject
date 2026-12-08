@@ -11,6 +11,12 @@ radius = 20.024984
 [sub_resource type="CircleShape2D" id="CircleShape2D_13qdw"]
 radius = 32.24903
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_b1lj4"]
+radius = 49.09175
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_njqwk"]
+radius = 12.0
+
 [node name="ClockOnChain" type="Node2D" unique_id=103992653]
 script = ExtResource("1_04d1k")
 
@@ -31,3 +37,14 @@ shape = SubResource("CircleShape2D_xrivr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Heavy" unique_id=755018849]
 position = Vector2(65, -23)
 shape = SubResource("CircleShape2D_13qdw")
+
+[node name="EndingLight" type="Area2D" parent="." unique_id=935696080]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndingLight" unique_id=928323334]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_b1lj4")
+
+[node name="EndingHeavy" type="Area2D" parent="." unique_id=1148756405]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndingHeavy" unique_id=1297661881]
+shape = SubResource("CircleShape2D_njqwk")
