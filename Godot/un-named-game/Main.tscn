@@ -1,27 +1,13 @@
-[gd_scene format=3 uid="uid://dxvchi1jrlhkg"]
+[gd_scene format=3 uid="uid://ccbjkutww0aah"]
 
-[ext_resource type="PackedScene" uid="uid://syeqnhc6pbkg" path="res://entities/MC/MC.tscn" id="1_glv2v"]
-[ext_resource type="Script" uid="uid://c1sn3hkq1rqej" path="res://entities/MC/main character script/Mc.cs" id="2_uu6xs"]
-[ext_resource type="PackedScene" uid="uid://cacna4eesgaqr" path="res://Ui Elements/Pause Menu/PauseMenu.tscn" id="3_r0du0"]
-[ext_resource type="PackedScene" uid="uid://d4n3b2va6fwk4" path="res://entities/enemy/enemys.tscn" id="5_fos0i"]
-[ext_resource type="Script" uid="uid://dej7a4t14ryhm" path="res://entities/enemy/enemyScript/Enemys.cs" id="6_3dxm6"]
-[ext_resource type="Script" uid="uid://4nk5nv24i3g5" path="res://Ui Elements/Pause Menu/PauseMenu.cs" id="6_lgr22"]
+[ext_resource type="PackedScene" uid="uid://dg2jsqa3bdn0t" path="res://Entities/Main Character/Mc.tscn" id="1_ig7tw"]
 
-[node name="Main" type="Node2D" unique_id=1491811315]
-process_mode = 3
+[sub_resource type="CylinderMesh" id="CylinderMesh_xrivr"]
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=737948229]
-position = Vector2(-29, -224)
-polygon = PackedVector2Array(-265, -38, -307, 25, -228, 31)
-uv = PackedVector2Array(-265, -38, -307, 25, -228, 31)
+[node name="Main" type="Node3D" unique_id=1658962254]
 
-[node name="Player" parent="." unique_id=2018148489 instance=ExtResource("1_glv2v")]
-process_mode = 1
-script = ExtResource("2_uu6xs")
+[node name="CharacterBody3D" parent="." unique_id=2083004197 instance=ExtResource("1_ig7tw")]
 
-[node name="enemy" parent="." unique_id=1219517026 instance=ExtResource("5_fos0i")]
-process_mode = 1
-script = ExtResource("6_3dxm6")
-
-[node name="CanvasLayer" parent="." unique_id=597243422 instance=ExtResource("3_r0du0")]
-script = ExtResource("6_lgr22")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1832982977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+mesh = SubResource("CylinderMesh_xrivr")
