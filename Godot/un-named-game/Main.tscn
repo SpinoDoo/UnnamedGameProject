@@ -1,13 +1,46 @@
-[gd_scene format=3 uid="uid://ccbjkutww0aah"]
+[gd_scene format=3 uid="uid://b5gk1oxyaut16"]
 
-[ext_resource type="PackedScene" uid="uid://dg2jsqa3bdn0t" path="res://Entities/Main Character/Mc.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" path="res://entities/MC/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://entities/enemy/enemy.tscn" id="2_enemy"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_xrivr"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_main"]
 
-[node name="Main" type="Node3D" unique_id=1658962254]
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_main")
 
-[node name="CharacterBody3D" parent="." unique_id=2083004197 instance=ExtResource("1_ig7tw")]
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+tonemap_mode = 2
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1832982977]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-mesh = SubResource("CylinderMesh_xrivr")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.38, 0.33, 0.4, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector2(40, 40)
+
+[node name="Main" type="Node3D" unique_id=2060897269]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=50709486]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1256598783]
+transform = Transform3D(0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766044, -0.5, -0.663414, 0.55667, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=752299975]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=2103739286]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="Player" parent="." unique_id=1344183546 instance=ExtResource("1_player")]
+
+[node name="Enemy" parent="." unique_id=1015908599 instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
+
+[node name="Enemy2" parent="." unique_id=521773296 instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4)
+
+[node name="Enemy3" parent="." unique_id=1014200400 instance=ExtResource("2_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)

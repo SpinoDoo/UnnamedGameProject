@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/Weapons/Dagger/Dagger.cs" id="1_dagger"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_light"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ending_light"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ending_heavy"]
+
+[node name="Dagger" type="Node3D"]
+script = ExtResource("1_dagger")
+
+[node name="Light" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Light"]
+shape = SubResource("BoxShape3D_light")
+
+[node name="Heavy" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="Heavy"]
+polygon = PackedVector2Array(0, 0, 1, -1, 1, 1)
+
+[node name="EndingLight" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndingLight"]
+shape = SubResource("BoxShape3D_ending_light")
+
+[node name="EndingHeavy" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndingHeavy"]
+shape = SubResource("BoxShape3D_ending_heavy")

@@ -3,24 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\clockonchain\\clockonchain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\clockonchain\\clockonchain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\weapon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\weapon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\weapon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\weapon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\mc\\mc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|solutionrelative:entities\\mc\\mc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\weaponholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\weaponholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\clockonchain\\clockonchain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\clockonchain\\clockonchain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\dagger\\dagger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\dagger\\dagger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\weaponholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\weaponholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\mc\\main character script\\mc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1B3247B0-DF96-4273-AA21-F6E7E9154CAE}|UnNamedGame.csproj|solutionrelative:entities\\mc\\main character script\\mc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|c:\\users\\user\\documents\\github\\unnamedgameproject\\godot\\un-named-game\\entities\\weapons\\dagger\\dagger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5D5A5B00-F331-4EAB-A357-F265A647E06F}|UnNamedGame.csproj|solutionrelative:entities\\weapons\\dagger\\dagger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\MC\\main character script\\Mc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:entities\\MC\\main character script\\Mc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,11 +34,25 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
+              "Title": "Mc.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\MC\\Mc.cs",
+              "RelativeDocumentMoniker": "entities\\MC\\Mc.cs",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\MC\\Mc.cs",
+              "RelativeToolTip": "entities\\MC\\Mc.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAuwB8AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T12:19:07.308Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "WeaponHolder.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\Weapons\\WeaponHolder.cs",
               "RelativeDocumentMoniker": "entities\\Weapons\\WeaponHolder.cs",
@@ -43,18 +61,17 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAGwBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T04:16:42.903Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "ClockOnChain.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\Weapons\\ClockOnChain\\ClockOnChain.cs",
               "RelativeDocumentMoniker": "entities\\Weapons\\ClockOnChain\\ClockOnChain.cs",
               "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\Weapons\\ClockOnChain\\ClockOnChain.cs",
               "RelativeToolTip": "entities\\Weapons\\ClockOnChain\\ClockOnChain.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T05:30:49.824Z",
               "EditorCaption": "",
@@ -62,7 +79,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Dagger.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\Weapons\\Dagger\\Dagger.cs",
               "RelativeDocumentMoniker": "entities\\Weapons\\Dagger\\Dagger.cs",
@@ -75,13 +92,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Weapon.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\Weapons\\Weapon.cs",
               "RelativeDocumentMoniker": "entities\\Weapons\\Weapon.cs",
               "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\Weapons\\Weapon.cs",
               "RelativeToolTip": "entities\\Weapons\\Weapon.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAwwEwAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwBYAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T05:30:44.567Z",
               "EditorCaption": "",
@@ -89,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Mc.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\UnnamedGameProject\\Godot\\un-named-game\\entities\\MC\\main character script\\Mc.cs",
               "RelativeDocumentMoniker": "entities\\MC\\main character script\\Mc.cs",

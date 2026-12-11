@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/Weapons/ClockOnChain/ClockOnChain.cs" id="1_clock"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_light_first"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_light_second"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_heavy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ending_light"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ending_heavy"]
+
+[node name="ClockOnChain" type="Node3D"]
+script = ExtResource("1_clock")
+
+[node name="LightFirst" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightFirst"]
+shape = SubResource("BoxShape3D_light_first")
+
+[node name="LightSecond" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSecond"]
+shape = SubResource("BoxShape3D_light_second")
+
+[node name="Heavy" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Heavy"]
+shape = SubResource("BoxShape3D_heavy")
+
+[node name="EndingLight" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndingLight"]
+shape = SubResource("BoxShape3D_ending_light")
+
+[node name="EndingHeavy" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndingHeavy"]
+shape = SubResource("BoxShape3D_ending_heavy")

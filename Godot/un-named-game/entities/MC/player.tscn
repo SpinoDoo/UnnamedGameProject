@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/MC/Mc.cs" id="1_mc"]
+[ext_resource type="Script" path="res://entities/Weapons/WeaponHolder.cs" id="2_holder"]
+[ext_resource type="PackedScene" path="res://entities/Weapons/Dagger/dagger.tscn" id="3_dagger"]
+[ext_resource type="PackedScene" path="res://entities/Weapons/ClockOnChain/clock_on_chain.tscn" id="4_clock"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_player"]
+albedo_color = Color(0.2, 0.75, 0.35, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+material = SubResource("StandardMaterial3D_player")
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 3
+script = ExtResource("1_mc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 12, 10)
+projection = 1
+current = true
+size = 20.0
+
+[node name="WeaponHolder" type="Node3D" parent="."]
+script = ExtResource("2_holder")
+
+[node name="Dagger" parent="WeaponHolder" instance=ExtResource("3_dagger")]
+
+[node name="ClockOnChain" parent="WeaponHolder" instance=ExtResource("4_clock")]
