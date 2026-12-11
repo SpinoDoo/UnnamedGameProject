@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ccbjkutww0aah"]
+
+[ext_resource type="PackedScene" uid="uid://dg2jsqa3bdn0t" path="res://Entities/Main Character/Mc.tscn" id="1_ig7tw"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xrivr"]
+
+[node name="Main" type="Node3D" unique_id=1658962254]
+
+[node name="CharacterBody3D" parent="." unique_id=2083004197 instance=ExtResource("1_ig7tw")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1832982977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+mesh = SubResource("CylinderMesh_xrivr")
